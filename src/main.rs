@@ -15,10 +15,21 @@ struct Args {
     #[arg(short, long, default_value = "junk.txt.gpg")]
     output: PathBuf,
 
-    /// Passphrase to use (if not provided, will prompt)
+    /// Passphrase to use.
+    ///
+    /// If not provided, the tool will attempt to read the passphrase from a credentials file.
+    /// The search order for the credentials file is as follows:
+    /// 1. The path specified by the --creds option.
+    /// 2. $XDG_CONFIG_HOME/gpg_hook/gpgcreds
+    /// 3. ~/.config/gpg_hook/gpgcreds
+    /// 4. ~/.gpgcreds
+    /// If no credentials file is found, the user will be prompted to enter the passphrase.
     #[arg(short, long)]
     passphrase: Option<String>,
-    /// Path to credentials file to read the passphrase from (overrides XDG lookup)
+
+    /// Path to a credentials file to read the passphrase from.
+    ///
+    /// This option overrides the default credential file lookup paths.
     #[arg(long)]
     creds: Option<PathBuf>,
 
