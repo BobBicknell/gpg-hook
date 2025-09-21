@@ -1,0 +1,11 @@
+[package]
+name = "gpg_hook"
+version = "0.1.0"
+edition = "2021"
+authors = ["converted"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+rpassword = "7.0"
+dirs = "4.0"

@@ -1,0 +1,73 @@
+How to create a GitHub repository for an existing local repo
+
+This file contains two methods: (A) using the GitHub website, and (B) using the GitHub CLI (gh).
+
+A — Using the GitHub website (manual)
+
+1. Create the remote repo on GitHub
+   - Go to https://github.com and sign in.
+   - Click the + (top-right) → New repository.
+   - Enter a repository name, optional description, choose Public or Private.
+   - DO NOT initialize with README (since you already have a local repo); leave that unchecked.
+   - Click Create repository.
+
+2. Add remote and push from your local repo
+   - In your local repository root, run:
+
+     # replace USER and REPO with your username and chosen repo name
+     git remote add origin git@github.com:USER/REPO.git
+     # or, if you prefer HTTPS:
+     # git remote add origin https://github.com/USER/REPO.git
+
+     # push main (or master) branch and set upstream
+     git push -u origin main
+     # or if your branch is named master:
+     # git push -u origin master
+
+     # push other branches
+     git push --all origin
+
+     # push tags (if any)
+     git push --tags origin
+
+3. Verify
+   - Open https://github.com/USER/REPO to confirm your commits and branches are visible.
+
+B — Using the GitHub CLI (gh) — recommended for automation
+
+1. Install gh if you don't have it:
+   - On Linux (Homebrew):
+     brew install gh
+
+   - Or follow GitHub CLI docs: https://cli.github.com/manual/installation
+
+2. Authenticate (if not already):
+
+   gh auth login
+
+   - Follow interactive prompts to authenticate with a browser or token.
+
+3. Create the remote repo from your local directory:
+
+   # From your repo root. Replace NAME and visibility as needed.
+   gh repo create USER/REPO --private --source=. --remote=origin --push
+
+   - Options:
+     - --public for a public repo, --private for private.
+     - --source=. will use the current directory.
+     - --remote=origin adds the remote named origin.
+     - --push pushes local branches to the newly created remote.
+
+4. Verify
+
+   # open the repo in your browser
+   gh repo view --web
+
+Notes and tips
+- If your local default branch is master or main, push that branch with upstream (git push -u origin <branch>).
+- If your repo contains large files (>100 MB) you may need Git LFS.
+- If you prefer HTTPS remote but want to cache credentials, use a credential helper (e.g., git config --global credential.helper cache or libsecret/osxkeychain).
+- If your local repo has uncommitted changes, commit them first:
+
+  git add -A
+  git commit -m "Initial commit"
